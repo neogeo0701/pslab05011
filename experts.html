@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="og:title" content="PS:LAB | 데이터 기반 입시 전략 컨설팅">
+    <meta property="og:description" content="명문대 현역 합격생 멘토진이 직접 설계하는 생기부 분석 리포트. 1차 무료 분석 제공.">
+    <meta property="og:image" content="https://neogeo0701.github.io/pslab04304/assets/og_image.png">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/png" href="assets/logo_true_alpha.png">
+    <title>PS:LAB 전문가 그룹 | Experts</title>
+    <meta name="description" content="PS:LAB의 입시 전문가 그룹을 소개합니다.">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Enterprise-Grade List Style (Law Firm Aesthetic) */
+        body {
+            background-color: #ffffff;
+            color: #1e293b;
+        }
+        
+        .experts-hero {
+            background: #ffffff;
+            color: #0f172a;
+            padding: 8rem 5% 4rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .experts-hero h1 {
+            font-size: 3.5rem;
+            font-weight: 300;
+            margin-bottom: 1rem;
+            letter-spacing: -1.5px;
+            color: #0f172a;
+        }
+        .experts-hero h1 strong {
+            font-weight: 700;
+        }
+        .experts-hero p {
+            font-size: 1.15rem;
+            color: #64748b;
+            max-width: 700px;
+            line-height: 1.6;
+        }
+        
+        .filter-container {
+            padding: 1.5rem 0;
+            background: #ffffff;
+            border-bottom: 2px solid #0f172a;
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 60px; /* Below navbar */
+            z-index: 90;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .filter-btn {
+            background: none;
+            border: none;
+            color: #64748b;
+            font-weight: 500;
+            font-size: 1.05rem;
+            cursor: pointer;
+            padding: 0 0 0.5rem 0;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+        }
+        .filter-btn:hover {
+            color: #0f172a;
+        }
+        .filter-btn.active {
+            color: #0f172a;
+            font-weight: 700;
+            border-bottom-color: var(--color-primary, #0f172a);
+        }
+
+        .experts-list {
+            padding: 2rem 5% 6rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .expert-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 3rem 0;
+            border-bottom: 1px solid #e2e8f0;
+            transition: background-color 0.3s ease;
+        }
+        .expert-item:hover {
+            background-color: #f8fafc;
+        }
+        .expert-item.hide {
+            display: none;
+        }
+
+        /* expert-logos removed for typography badge layout */
+        .expert-info {
+            flex-grow: 1;
+        }
+        
+        .expert-header {
+            display: flex;
+            align-items: baseline;
+            gap: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .expert-category {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 1px solid #e2e8f0;
+            padding: 3px 10px;
+            border-radius: 4px;
+        }
+        
+        .expert-name {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 0;
+        }
+        
+        .expert-major {
+            font-size: 1.15rem;
+            color: var(--color-primary, #2563eb);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+        
+        .local-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 10px;
+            background: #f1f5f9;
+            color: #0f172a;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border-radius: 4px;
+            border: 1px solid #cbd5e1;
+        }
+        
+        .highlight-local {
+            color: #0f172a;
+            font-weight: 800;
+        }
+        
+        .songpa-premium-badge {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: #ffffff;
+            background-color: var(--color-primary, #2563eb);
+            letter-spacing: 0.5px;
+            padding: 4px 10px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(37,99,235,0.2);
+            margin-left: 8px;
+        }
+
+        .expert-badge {
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            margin-left: 6px;
+        }
+        .badge-senior {
+            background-color: #0f172a;
+            color: #ffffff;
+            border: 1px solid #0f172a;
+        }
+        .badge-special {
+            background-color: #f59e0b;
+            color: #ffffff;
+            border: 1px solid #f59e0b;
+        }
+        
+        .expert-history {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .expert-history li {
+            position: relative;
+            padding-left: 1rem;
+            margin-bottom: 0.5rem;
+            font-size: 1.05rem;
+            color: #334155;
+            line-height: 1.6;
+        }
+        .expert-history li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.65rem;
+            width: 4px;
+            height: 4px;
+            background-color: #94a3b8;
+            border-radius: 50%;
+        }
+        
+        /* Mobile adjustments */
+        @media (max-width: 768px) {
+            .expert-item {
+                flex-direction: column;
+                padding: 2rem 0;
+            }
+            .expert-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <div style="flex: 1; display: flex; justify-content: flex-start;">
+                <a href="index.html" class="logo" style="white-space: nowrap;">PS<span>:</span>LAB</a>
+            </div>
+            <ul class="nav-links" style="margin: 0; padding: 0; display: flex; justify-content: center; gap: 2rem; flex: 2;">
+                <li style="white-space: nowrap;"><a href="songpa_index.html" style="color: var(--color-accent); font-weight: 700;">SONGPA</a></li>
+                <li style="white-space: nowrap;"><a href="experts.html" style="color: var(--color-accent); font-weight: 700;">멘토진</a></li>
+                <li style="white-space: nowrap;"><a href="index.html#programs">플랜/가격</a></li>
+                <li style="white-space: nowrap;"><a href="faq.html">FAQ</a></li>
+                <li style="white-space: nowrap;"><a href="b2b_partnership_proposal.html">학원 제휴</a></li>
+            </ul>
+            <div class="nav-cta" style="flex: 1; display: flex; justify-content: flex-end;">
+                <a href="index.html#contact" class="btn btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem; border-radius: 8px; font-weight: 700; box-shadow: 0 4px 10px rgba(37,99,235,0.2);">1차 무료 분석 받아보기</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="experts-hero">
+        <h1 class="animate-pop-in">PS:LAB <strong>EXPERTS</strong></h1>
+        <p class="animate-pop-in delay-100">최상위권 명문대 출신, 압도적인 입시 실적을 증명한 PS:LAB의 파트너진입니다. 형식적인 조언이 아닌 치열한 필드 경험을 바탕으로 합격의 본질을 꿰뚫습니다.</p>
+        <div class="role-explanation animate-pop-in delay-200" style="margin-top: 1.5rem; display: inline-block; background: #ffffff; padding: 1.2rem 2rem; border-radius: 12px; border: 1px solid #e2e8f0; text-align: left; box-shadow: 0 4px 15px rgba(0,0,0,0.03);">
+            <div style="font-size: 0.95rem; color: #334155; margin-bottom: 0.6rem; display: flex; align-items: center; gap: 10px;">
+                <span style="background: linear-gradient(135deg, #1e293b 0%, #334155 100%); color: #fff; padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 800; letter-spacing: -0.5px; box-shadow: 0 2px 5px rgba(0,0,0,0.2);">대표 멘토진</span> 
+                <span style="font-weight: 500;">입시 컨설팅 전 과정 총괄 및 최종 리포트 검수</span>
+            </div>
+            <div style="font-size: 0.95rem; color: #334155; display: flex; align-items: center; gap: 10px;">
+                <span style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #fff; padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 800; letter-spacing: -0.5px; box-shadow: 0 2px 5px rgba(0,0,0,0.3);">시니어 파트너</span> 
+                <span style="font-weight: 500;">주니어 파트너 분석 결과 1차 검수 및 HR 관리</span>
+            </div>
+        </div>
+    </header>
+
+    <div style="max-width: 1200px; margin: 0 auto; padding: 0 5%;">
+
+        <div class="filter-container">
+            <button class="filter-btn active" data-filter="전체">전체보기</button>
+            <button class="filter-btn" data-filter="대표 멘토진">대표 멘토진</button>
+            <button class="filter-btn" data-filter="의생명 계열">의생명 계열</button>
+            <button class="filter-btn" data-filter="이공 계열">이공 계열</button>
+            <button class="filter-btn" data-filter="상경·사회 계열">상경·사회 계열</button>
+            <button class="filter-btn" data-filter="인문·교육 계열">인문·교육 계열</button>
+            <button class="filter-btn" data-filter="정시전략">정시전략</button>
+        </div>
+    </div>
+
+    <main class="experts-list" id="expertsGrid">
+        <!-- JS will populate list here -->
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-logo" style="display: flex; align-items: center; gap: 10px;">
+                <img src="assets/logo_true_alpha.png" alt="PS:LAB Logo" style="height: 30px; width: 30px; object-fit: contain; filter: invert(100%) grayscale(100%) brightness(200%); opacity: 0.9;">
+                PS<span>:</span>LAB
+            </div>
+            <div>모든 학생의 노력이 결실을 맺을 수 있도록, 정확한 입시를 제안합니다.</div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 PS:LAB Analytics. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Data and Logic -->
+    <script>        const expertsData = [
+            // [대표 멘토진]
+            { maskedName: "CEO", altName: "자연 멘토 A", major: "경희대학교 이과대학", category: "대표 멘토진", subCategory: "이공 계열", additionalCategories: ["상경·사회 계열"], dynamicNames: { "상경·사회 계열": "인문 멘토 I" }, hs: "보성고",
+              history: ["PS:LAB 전체 사업 총괄 및 비전 제시", "초개인화 입시 컨설팅 알고리즘 및 생기부 역전 로직 기획"],
+              altHistory: ["내신 2.9로 경희대학교, 아주대학교 동시 합격 및 시립대학교 1차 합격", "불리한 내신을 생기부로 뒤집는 역전 서사 구축 전문 멘토"],
+              tags: ["#극강의_로직", "#심층탐구_설계", "#이과전문"],
+              uniLogo: "assets/khu.png" },
+            { maskedName: "CFO", altName: "인문 멘토 A", major: "서울대학교 경제학부", category: "대표 멘토진", subCategory: "정시전략", hs: "보성고",
+              history: ["로컬 학원 및 프리미엄 스터디카페 B2B 제휴 총괄", "PS:LAB 브랜드 마케팅 및 재무/홍보 전략 수립"],
+              altHistory: ["건국대학교 지원권의 수시 성적을 극복한 서울대학교 정시 합격 신화", "상경계열 교차지원 특화 및 수능/내신 밸런스 설계 전문가"],
+              tags: ["#수능내신_밸런스", "#문이과_교차지원", "#전략적_효율주의"],
+              uniLogo: "assets/snu.png" },
+            { maskedName: "COO", altName: "인문 멘토 B", major: "고려대학교 경영학부", category: "대표 멘토진", subCategory: "상경·사회 계열", hs: "보성고",
+              history: ["컨설팅 리포트 QC(Quality Control) 총괄", "최상위권 멘토진 리크루팅, 교육 및 HR 체계화"],
+              altHistory: ["연세대학교, 고려대학교, 서강대학교, 성균관대학교 경영학과 4관왕", "경영/경제 특화 심층 탐구 기획 및 극상위권 자소서/생기부 브랜딩"],
+              tags: ["#문과_극상위권"],
+              uniLogo: "assets/ku.png" },
+            { maskedName: "CTO", altName: "자연 멘토 B", major: "한양대학교 도시공학과", category: "대표 멘토진", subCategory: "이공 계열", hs: "보성고",
+              history: ["단순 리서치 업무를 대체하는 AI 리포트 생성 파이프라인 구축", "송파/강동 로컬 교육 지도 및 입시 DB 아키텍처 설계"],
+              altHistory: ["한양대학교 공학계열 합격 노하우 기반 심층 전공적합성 로직 설계", "건축/도시공학 등 특수 이공계열 맞춤형 진로 로드맵 구축 전문가"],
+              tags: ["#합격컷_데이터분석", "#공학_특화", "#트렌드_캐치"],
+              uniLogo: "assets/hyu.png" },
+
+            // [정시전략 카테고리]
+            { maskedName: "자연 멘토 C", major: "서울대학교 기계공학부", category: "정시전략", hs: "보성고",
+              history: ["자연 계열 정시 입시 전문가"],
+              tags: ["#정시파이터", "#수능수학_마스터"],
+              uniLogo: "assets/snu.png" },
+            { maskedName: "자연 멘토 D", major: "서울대학교 원자핵공학과", category: "정시전략", hs: "잠신고",
+              history: ["내신/수능 밸런스 최적화 및 정시 특화 합격 로직 구축"],
+              tags: ["#효율적_학습법", "#멘탈케어_공감형"],
+              uniLogo: "assets/snu.png" }, 
+            { maskedName: "자연 멘토 E", major: "한양대학교 미래자동차공학과", category: "정시전략", hs: "", rank: "정시 원서 전략 멘토", rankType: "special",
+              history: ["진학사 모의지원 1칸부터 4칸까지 전 구간 극적 합격 쾌거", "누적 데이터 및 3개년 커트라인 기반 정시 지원 알고리즘 분석", "수능 학습 코칭 및 실전 정시 지원 전략 상담 전임"],
+              tags: ["#모의지원_분석", "#정시_합격루트"],
+              uniLogo: "assets/hyu.png" },
+            
+            // [메디컬 카테고리]
+            { maskedName: "자연 멘토 F", major: "서울대학교 의예과", category: "의생명 계열", hs: "한영고",
+              history: ["연세대학교 의과대학, 충남대학교 의과대학 동시 합격"],
+              tags: ["#의대생_루틴", "#스파르타_밀착관리"],
+              uniLogo: "assets/snu.png" },
+            { maskedName: "자연 멘토 G", major: "중앙대학교 의예과", category: "의생명 계열", hs: "보성고",
+              history: ["보성고등학교 통합 전교 2등 최상위권 유지"],
+              tags: ["#극강의꼼꼼함", "#수행평가_마스터"],
+              uniLogo: "assets/cau_med_logo.svg" },
+            { maskedName: "자연 멘토 H", major: "한양대학교 의예과", category: "의생명 계열", hs: "",
+              history: ["강원대학교 의과대학, 순천향대학교 의과대학 동시 합격"],
+              tags: ["#스토리텔링_세특", "#의학계열_특화"],
+              uniLogo: "assets/hyu.png" },
+            { maskedName: "자연 멘토 I", major: "경희대학교 한의예과", category: "의생명 계열", hs: "", rank: "시니어 파트너", rankType: "senior",
+              history: ["고려대학교 경제학과 동시 합격 (문과 교차지원)", "밀착형 학습 플래닝 및 수학 전담 멘토 전임"],
+              tags: ["#융합형_인재", "#다교과_연계"],
+              uniLogo: "assets/khu.png" },
+            
+            // [자연·공학 카테고리]
+            { maskedName: "자연 멘토 J", major: "서울대학교 식품동물생명공학부", category: "의생명 계열", hs: "보인고",
+              history: ["교과 성적 상승 곡선 구축 및 취약 과목 방어 전략 설계"],
+              tags: ["#성적상승_역전", "#진로연계_심화"],
+              uniLogo: "assets/snu.png" },
+            { maskedName: "자연 멘토 K", major: "서울대학교 전기정보공학부", category: "이공 계열", hs: "", rank: "시니어 파트너", rankType: "senior",
+              history: ["카이스트 (우선선발), 연세대학교, 고려대학교 동시 합격", "자사고/과학고 재학생 대상 컨설팅 전임", "메디컬 및 최상위권 이공계 진학(약대 등) 다수 지도 및 배출", "문제 인식-탐구-후속 연계에 이르는 연구원형 생기부 기획"],
+              tags: ["#과고_자사고_경험", "#연구원형_생기부"],
+              uniLogo: "assets/snu.png" },
+            { maskedName: "자연 멘토 L", major: "고려대학교 바이오시스템의과학부", category: "의생명 계열", hs: "",
+              history: ["학년별 유기적 연결을 통한 다면적 생기부 스토리텔링 설계", "입시 토크콘서트 및 생기부 최적화 강연 연사 재직", "자기주도적 실험 및 영문 논문 활용 심화 탐구 지도"],
+              tags: ["#영문논문_활용", "#학술적_깊이"],
+              uniLogo: "assets/ku.png" },
+            
+            { maskedName: "자연 멘토 M", major: "서울대학교 화학교육과", category: "이공 계열", additionalCategories: ["인문·교육 계열"], dynamicNames: { "인문·교육 계열": "인문 멘토 J" }, hs: "",
+              history: ["자연계열 사범대 특화 교육·평가 로직 기반 세특 설계", "과학 교과목 심화 탐구 및 교육학 연계형 생기부 기획"],
+              tags: ["#교육학_연계", "#사범대_특화"],
+              uniLogo: "assets/snu.png" },
+            // [인문·경영 카테고리]
+            { maskedName: "인문 멘토 C", major: "서울대학교 독어독문학과/정보문화학과 졸업", category: "인문·교육 계열", hs: "", rank: "시니어 파트너", rankType: "senior",
+              history: ["서·연·고·성·한·중 6개 명문대 학종 6관왕", "외고/국제고를 이기는 일반고 특화 어문계열 최상위 로직", "대형 입시학원 및 면접 컨설팅 펌 전임 재직"],
+              tags: ["#학종_6관왕", "#어문계열_탑티어"],
+              uniLogo: "assets/snu.png" },
+            { maskedName: "인문 멘토 D", major: "고려대학교 사학과", category: "인문·교육 계열", hs: "", rank: "시니어 파트너", rankType: "senior",
+              history: ["대치동 전문 입시컨설팅 강사 2년 전임 재직", "희소성 있는 심층 주제 발굴 및 체계적 탐구 활동 설계"],
+              tags: ["#대치동_강사출신", "#희소성_주제발굴"],
+              uniLogo: "assets/ku.png" },
+            { maskedName: "인문 멘토 E", major: "고려대학교 철학과", category: "인문·교육 계열", hs: "", rank: "시니어 파트너", rankType: "senior",
+              history: ["서강대학교, 경희대학교, 서울시립대학교 동시 합격", "대학 주관 전공 멘토링 강연 및 생기부 킬러 소재 개발 역량", "유리한 입시 전형 타겟팅 및 퍼스널 브랜딩 로직"],
+              tags: ["#퍼스널브랜딩", "#문과_킬러소재"],
+              uniLogo: "assets/ku.png" },
+            { maskedName: "인문 멘토 F", major: "경희대학교 경영학과", category: "상경·사회 계열", hs: "",
+              history: ["건국대학교, 국민대학교 동시 합격", "학생 4명 전담 밀착 관리 이력 보유"],
+              tags: ["#유튜브_입시채널", "#구조화_탐구"],
+              uniLogo: "assets/khu.png" },
+            
+            // [교육·사회 카테고리]
+            { maskedName: "인문 멘토 G", major: "고려대학교 영어교육과", category: "인문·교육 계열", hs: "", rank: "시니어 파트너", rankType: "senior",
+              history: ["대치동 미래탐구 입시 트렌드 분석 및 설명회 기획 역량", "심층 독서 기반 융합 전공적합성 및 거시→미시 타겟팅 설계"],
+              tags: ["#거시적_타겟팅", "#심층독서_연계"],
+              uniLogo: "assets/ku.png" },
+            { maskedName: "인문 멘토 H", major: "경희대학교 정치외교학과", category: "상경·사회 계열", hs: "배재고",
+              history: ["불리한 내신을 뒤집는 압도적 퀄리티의 비교과 기획 역량", "다수 비교과 멘토링 및 모교 프리칼리지 전담 전임"],
+              tags: ["#불리한내신_극복", "#보고서_디렉팅"],
+              uniLogo: "assets/khu.png" },
+            
+            { maskedName: "인문 멘토 K", major: "한양대학교 경영학부", category: "상경·사회 계열", hs: "오금고",
+              history: ["성균관대학교 사회학과 동시 합격", "오금고 전교 4등 최상위권 내신 선점 전략"],
+              tags: ["#최상위권_내신", "#상경계열_특화"],
+              uniLogo: "assets/hyu.png" },
+            
+            // [건축·토목 카테고리]
+            { maskedName: "자연 멘토 N", major: "고려대학교 건축사회환경공학부", category: "이공 계열", hs: "", rank: "과기원 전략 멘토", rankType: "special",
+              history: ["과기원(DGIST, UNIST, GIST) 3관왕 쾌거", "대형 사설 컨설팅 펌 1년 전임 및 다수 입시 학원 생기부 총괄", "공동교육과정 및 사·과탐 융합 심화 탐구, 정책-공학 하이브리드 로직"],
+              tags: ["#과기원_전문", "#정책공학_하이브리드"],
+              uniLogo: "assets/ku.png" }
+        ];
+
+        const localSchools = ["보성고", "보인고", "한영고", "잠신고", "배재고", "오금고"];
+        const grid = document.getElementById('expertsGrid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        function renderExperts(filter = "전체") {
+            grid.innerHTML = "";
+
+            let filtered = expertsData;
+            if (filter === "전체") {
+                filtered = expertsData.filter(e => e.category !== "대표 멘토진");
+            } else {
+                filtered = expertsData.filter(e => e.category === filter || e.subCategory === filter || (e.additionalCategories && e.additionalCategories.includes(filter)));
+            }
+            
+            function getUniRank(major, category) {
+                if (category === "의생명 계열" || major.includes("의예") || major.includes("의과") || major.includes("치의예") || major.includes("한의예") || major.includes("약학")) return 1;
+                if (major.includes("서울대")) return 2;
+                if (major.includes("카이스트") || major.includes("포스텍")) return 3;
+                if (major.includes("연세대") || major.includes("고려대")) return 4;
+                if (major.includes("DGIST") || major.includes("UNIST") || major.includes("GIST")) return 5;
+                if (major.includes("서강대") || major.includes("성균관대") || major.includes("한양대")) return 6;
+                if (major.includes("중앙대") || major.includes("경희대") || major.includes("한국외대") || major.includes("시립대")) return 7;
+                return 8;
+            }
+            
+            function getRoleRank(category, maskedName) {
+                if (category === "대표 멘토진") {
+                    if (maskedName.includes("CEO")) return 1;
+                    if (maskedName.includes("CFO")) return 2;
+                    if (maskedName.includes("COO")) return 3;
+                    if (maskedName.includes("CTO")) return 4;
+                }
+                return 99;
+            }
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const isSongpaSource = urlParams.get('source') === 'songpa';
+
+            // 정렬 로직
+            filtered.sort((a, b) => {
+                if (filter === "대표 멘토진") {
+                    return getRoleRank(a.category, a.maskedName) - getRoleRank(b.category, b.maskedName);
+                }
+
+                if (filter !== "전체") {
+                    // 송파 페이지에서 계열 탭 접근 시, 로컬 졸업 멘토 최우선 배치
+                    if (isSongpaSource) {
+                        const aLocal = localSchools.includes(a.hs);
+                        const bLocal = localSchools.includes(b.hs);
+                        if (aLocal && !bLocal) return -1;
+                        if (!aLocal && bLocal) return 1;
+                    }
+
+                    const aIsSenior = a.rankType === 'senior';
+                    const bIsSenior = b.rankType === 'senior';
+                    
+                    if (aIsSenior && !bIsSenior) return -1;
+                    if (!aIsSenior && bIsSenior) return 1;
+                }
+
+                if (filter === "전체") {
+                    if (a.category === "정시전략" && b.category !== "정시전략") return 1;
+                    if (a.category !== "정시전략" && b.category === "정시전략") return -1;
+                }
+
+                const rankDiff = getUniRank(a.major, a.category) - getUniRank(b.major, b.category);
+                if (rankDiff !== 0) return rankDiff;
+
+                return 0;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div style="text-align: center; padding: 5rem 2rem; width: 100%; grid-column: 1 / -1; background: #fff; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.03);">
+                        <div style="font-size: 2.5rem; color: #d1d5db; margin-bottom: 1rem;">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <h3 style="font-size: 1.25rem; font-weight: 600; color: #374151; margin-bottom: 0.5rem; letter-spacing: -0.02em;">Recruiting...</h3>
+                        <p style="font-size: 0.95rem; color: #6b7280; margin: 0; word-break: keep-all;">현재 해당 분야의 최상위권 전문 멘토진을 모집 중입니다.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach((expert, index) => {
+                const item = document.createElement('div');
+                item.className = 'expert-item animate-pop-in';
+                item.style.animationDelay = `${index * 30}ms`;
+                
+                const isLocal = localSchools.includes(expert.hs);
+                
+                let logosHtml = `<img src="${expert.uniLogo}" alt="University Logo" onerror="this.style.display='none'">`;
+                let premiumBadgeHtml = '';
+                let badgesHtml = '';
+                
+                if (expert.rank) {
+                    const badgeClass = expert.rankType === 'senior' ? 'badge-senior' : 'badge-special';
+                    badgesHtml += `<span class="expert-badge ${badgeClass}">${expert.rank}</span>`;
+                }
+
+                // Create a copy of history to avoid mutating original data
+                let currentHistory = (filter !== "대표 멘토진" && expert.altHistory) ? expert.altHistory : expert.history;
+                let historyArr = [...currentHistory];
+                if (isLocal && expert.hs) {
+                    if (isSongpaSource) {
+                        historyArr.unshift(`<span class="highlight-local">${expert.hs}등학교 졸업</span>`);
+                        premiumBadgeHtml = `<span class="songpa-premium-badge">SONGPA ALUMNI</span>`;
+                    } else {
+                        historyArr.unshift(`${expert.hs}등학교 졸업`);
+                    }
+                }
+                const historyItems = historyArr.map(h => `<li>${h}</li>`).join('');
+
+                let isFounderInOwnTab = (expert.category === "대표 멘토진" && filter === "대표 멘토진");
+                let mainTitle = isFounderInOwnTab ? expert.maskedName : expert.major;
+                let subTitle = isFounderInOwnTab ? expert.major : null;
+
+                let titleHtml = `
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        ${!isFounderInOwnTab ? `<img src="${expert.uniLogo}" alt="Logo" style="width: 30px; height: 30px; object-fit: contain;" onerror="this.style.display='none'">` : ''}
+                        <h3 class="expert-name" style="margin: 0; line-height: 1;">${mainTitle}</h3>
+                    </div>
+                `;
+
+                let subtitleHtml = '';
+                if (subTitle) {
+                    subtitleHtml = `
+                        <div class="expert-major" style="display: flex; align-items: center; gap: 8px; margin-top: 0.8rem; margin-bottom: 1.5rem;">
+                            <img src="${expert.uniLogo}" alt="Logo" style="width: 20px; height: 20px; object-fit: contain;" onerror="this.style.display='none'">
+                            ${subTitle}
+                        </div>
+                    `;
+                } else {
+                    subtitleHtml = `<div style="margin-bottom: 1.5rem;"></div>`;
+                }
+
+                let displayCategory = expert.category;
+                if (filter !== "전체" && filter !== "대표 멘토진") {
+                    if (expert.additionalCategories && expert.additionalCategories.includes(filter)) {
+                        displayCategory = filter;
+                    } else if (expert.category === "대표 멘토진") {
+                        displayCategory = expert.subCategory;
+                    }
+                }
+
+                item.innerHTML = `
+                    <div class="expert-info" style="width: 100%;">
+                        <div class="expert-header" style="flex-wrap: wrap; align-items: center;">
+                            ${titleHtml}
+                            <div style="display: flex; align-items: center; gap: 6px;">
+                                <span class="expert-category">${displayCategory}</span>
+                                ${badgesHtml}
+                                ${premiumBadgeHtml}
+                            </div>
+                        </div>
+                        ${subtitleHtml}
+                        <ul class="expert-history">
+                            ${historyItems}
+                        </ul>
+                        ${expert.tags ? `<div style="margin-top: 1.2rem; display: flex; flex-wrap: wrap; gap: 6px;">` + expert.tags.map(t => `<span style="background: rgba(37,99,235,0.06); color: var(--color-accent); border: 1px solid rgba(37,99,235,0.15); padding: 5px 10px; border-radius: 50px; font-size: 0.75rem; font-weight: 700; letter-spacing: -0.3px;">${t}</span>`).join('') + `</div>` : ''}
+                    </div>
+                `;
+
+                
+                grid.appendChild(item);
+            });
+        }
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderExperts(btn.getAttribute('data-filter'));
+            });
+        });
+
+        // Initialize
+        renderExperts();
+    </script>
+</body>
+</html>
